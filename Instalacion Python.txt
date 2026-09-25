@@ -16,6 +16,9 @@ source keras-env/bin/activate
 pip install --upgrade keras
 
 # Cambiar la variable backend de tensorflow a torch
+python3.14
+import keras # En Python
+exit()       # En Python
 nano ~/.keras/keras.json
 
 # Instalando PyTorch
