@@ -1,0 +1,8 @@
+# Instala repositorio de Python 3.14 
+sudo apt install software-properties-common
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+
+# Instala Python 3.14 junto con la funcionalidad de entornos virtuales
+sudo apt -y install python3.14 python3.14-venv
+
