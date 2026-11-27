@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 740" width="1560" height="740" role="img" aria-label="System block diagram of STM32MP257F-DK Edge AI vision pipeline with PC Workstation, Keras 3 PyTorch backend, STEdgeAI-Core, Dual Cortex-A35, 1.35 TOPS NPU, Logitech StreamCam, and LVDS and HDMI dual displays">
+  <defs>
+    <style>
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace; }
+      .flow-wire { stroke: #3b82f6; stroke-width: 2.4; }
+      .npu-wire { stroke: #10b981; stroke-width: 2.4; }
+      .disp-wire { stroke: #8b5cf6; stroke-width: 2.4; }
+      .cam-wire { stroke: #f59e0b; stroke-width: 2.4; }
+      .state-pill { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.4; }
+      .state-pill-green { fill: #ecfdf5; stroke: #10b981; stroke-width: 1.4; }
+      .state-pill-purple { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 1.4; }
+      .state-pill-amber { fill: #fffbeb; stroke: #f59e0b; stroke-width: 1.4; }
+      .state-text { fill: #2563eb; font-weight: 700; }
+      .state-text-green { fill: #059669; font-weight: 700; }
+      .state-text-purple { fill: #7c3aed; font-weight: 700; }
+      .state-text-amber { fill: #d97706; font-weight: 700; }
+      .desc-card { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; }
+      .desc-title { fill: #0f172a; font-size: 13px; font-weight: 700; }
+      .desc-body { fill: #475569; font-size: 11.5px; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b82f6" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b5cf6" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1560" height="740" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Header & Legend -->
+  <text x="24" y="34" class="sans" fill="#0f172a" font-size="17" font-weight="700">STM32MP257F-DK Edge AI Vision System — CNN &amp; YOLO26 NPU Deployment</text>
+
+  <!-- Legend Items -->
+  <line x1="870" y1="28" x2="894" y2="28" stroke="#3b82f6" stroke-width="2.6" />
+  <text x="900" y="32" class="sans" fill="#2563eb" font-size="12" font-weight="600">AI Toolchain / Quantization</text>
+
+  <line x1="1080" y1="28" x2="1104" y2="28" stroke="#f59e0b" stroke-width="2.6" />
+  <text x="1110" y="32" class="sans" fill="#d97706" font-size="12" font-weight="600">Camera V4L2 Input</text>
+
+  <line x1="1245" y1="28" x2="1269" y2="28" stroke="#10b981" stroke-width="2.6" />
+  <text x="1275" y="32" class="sans" fill="#059669" font-size="12" font-weight="600">NPU Acceleration</text>
+
+  <line x1="1400" y1="28" x2="1424" y2="28" stroke="#8b5cf6" stroke-width="2.6" />
+  <text x="1430" y="32" class="sans" fill="#7c3aed" font-size="12" font-weight="600">LVDS / HDMI Video</text>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN SYSTEM ARCHITECTURE                                              -->
+  <!-- ===================================================================== -->
+  <g transform="translate(10, 44)">
+
+    <!-- ================================================================= -->
+    <!-- OUTER BLOCK 1: PC Workstation (Debian WSL)                        -->
+    <!-- ================================================================= -->
+    <rect x="14" y="10" width="372" height="426" rx="14"
+          fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+    <text x="32" y="36" class="sans" fill="#0f172a" font-size="15" font-weight="700">PC Workstation (Debian WSL)</text>
+    <text x="370" y="36" text-anchor="end" class="mono" fill="#475569" font-size="11.5">Python 3.x · PyTorch / CUDA</text>
+    <line x1="14" y1="46" x2="386" y2="46" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+
+    <!-- Sub-block 1.1: Keras 3 Training -->
+    <g transform="translate(28, 58)">
+      <rect x="0" y="0" width="344" height="106" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" />
+      <text x="14" y="24" class="sans" fill="#0f172a" font-size="14" font-weight="700">1. Keras 3 (PyTorch Backend)</text>
+      <text x="14" y="44" class="sans" fill="#64748b" font-size="12">Custom CNN (28×28×1) &amp; YOLO26n-cls (32×32×3)</text>
+      <text x="14" y="62" class="sans" fill="#64748b" font-size="12">MNIST Dataset · 3 Epochs Adam Training</text>
+      <rect class="state-pill" x="14" y="72" width="316" height="24" rx="5" />
+      <text class="state-text mono" x="172" y="88" text-anchor="middle" font-size="11">mnist_cnn.keras · mnist_yolo26.keras</text>
+    </g>
+
+    <!-- Downward Arrow 1.1 -> 1.2 -->
+    <line class="flow-wire" x1="200" y1="166" x2="200" y2="182" marker-end="url(#arrow-blue)" />
+
+    <!-- Sub-block 1.2: ONNX Static INT8 Quantization -->
+    <g transform="translate(28, 184)">
+      <rect x="0" y="0" width="344" height="106" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" />
+      <text x="14" y="24" class="sans" fill="#0f172a" font-size="14" font-weight="700">2. ONNX Runtime INT8 PTQ</text>
+      <text x="14" y="44" class="sans" fill="#64748b" font-size="12">Static batch=1 graph export (Opset 13)</text>
+      <text x="14" y="62" class="sans" fill="#64748b" font-size="12">Per-Tensor Asymmetric QDQ (200 calib samples)</text>
+      <rect class="state-pill" x="14" y="72" width="316" height="24" rx="5" />
+      <text class="state-text mono" x="172" y="88" text-anchor="middle" font-size="11">*_int8_qdq.onnx (QUInt8, per_channel=F)</text>
+    </g>
+
+    <!-- Downward Arrow 1.2 -> 1.3 -->
+    <line class="flow-wire" x1="200" y1="292" x2="200" y2="308" marker-end="url(#arrow-blue)" />
+
+    <!-- Sub-block 1.3: STEdgeAI-Core Compiler -->
+    <g transform="translate(28, 310)">
+      <rect x="0" y="0" width="344" height="112" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6" />
+      <text x="14" y="24" class="sans" fill="#0f172a" font-size="14" font-weight="700">3. STEdgeAI-Core 2.2 CLI</text>
+      <text x="14" y="44" class="sans" fill="#64748b" font-size="12">stedgeai generate -m &lt;model&gt; --target stm32mp25</text>
+      <text x="14" y="62" class="sans" fill="#64748b" font-size="12">OpenVX NPU compiler · Acuity Graph Optimizer</text>
+      <rect class="state-pill" x="14" y="74" width="316" height="26" rx="5" />
+      <text class="state-text mono" x="172" y="91" text-anchor="middle" font-size="11">mnist_cnn_int8_qdq.nb · yolo26.nb</text>
+    </g>
+
+    <!-- ================================================================= -->
+    <!-- INTER-CONNECT: PC to STM32MP257F-DK over SSH / SCP                -->
+    <!-- ================================================================= -->
+    <path d="M 372 380 L 468 380" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrow-muted)" />
+    <text x="420" y="364" text-anchor="middle" class="sans" fill="#0f172a" font-size="11" font-weight="700">SCP / SSH</text>
+    <text x="420" y="377" text-anchor="middle" class="mono" fill="#64748b" font-size="10">:22 (LAN)</text>
+    <text x="420" y="402" text-anchor="middle" class="mono" fill="#475569" font-size="9.5">*.nb, *.npy</text>
+
+    <!-- ================================================================= -->
+    <!-- OUTER BLOCK 2: STM32MP257F-DK Discovery Kit                       -->
+    <!-- ================================================================= -->
+    <rect x="472" y="10" width="670" height="426" rx="14"
+          fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+    <text x="492" y="36" class="sans" fill="#0f172a" font-size="15" font-weight="700">STM32MP257F-DK Discovery Kit</text>
+    <text x="1126" y="36" text-anchor="end" class="mono" fill="#475569" font-size="11.5">OpenSTLinux · VeriSilicon NPU</text>
+    <line x1="472" y1="46" x2="1142" y2="46" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+
+    <!-- Sub-block 2.1: Dual Cortex-A35 (Host Processor) -->
+    <g transform="translate(488, 58)">
+      <rect x="0" y="0" width="288" height="236" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+      <text x="144" y="26" text-anchor="middle" class="sans" fill="#0f172a" font-size="15" font-weight="700">Dual Cortex-A35 (1.5 GHz)</text>
+      <text x="144" y="44" text-anchor="middle" class="sans" fill="#64748b" font-size="12">Host Linux · OpenSTLinux 5.x</text>
+
+      <!-- Internal App & Pipeline Details -->
+      <rect x="12" y="56" width="264" height="114" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+      <text x="22" y="74" class="sans" fill="#0f172a" font-size="12.5" font-weight="700">5_streamcam_npu_display.py</text>
+      <text x="22" y="93" class="sans" fill="#475569" font-size="11.5">• V4L2 640×480 MJPEG Frame Grab</text>
+      <text x="22" y="111" class="sans" fill="#475569" font-size="11.5">• 320×320 Square Center Crop</text>
+      <text x="22" y="129" class="sans" fill="#475569" font-size="11.5">• Otsu Binary Inv + Digit Contour ROI</text>
+      <text x="22" y="147" class="sans" fill="#475569" font-size="11.5">• STAI-MPU Runtime API (Python)</text>
+
+      <rect class="state-pill" x="12" y="182" width="264" height="42" rx="6" />
+      <text class="state-text mono" x="144" y="199" text-anchor="middle" font-size="11.5">Canvas: 28×28 (CNN) / 32×32 (YOLO)</text>
+      <text class="mono" x="144" y="215" text-anchor="middle" fill="#64748b" font-size="10.5">Quantized uint8 [0..255] Input Tensor</text>
+    </g>
+
+    <!-- Sub-block 2.2: VeriSilicon NPU Tensor Engine -->
+    <g transform="translate(806, 58)">
+      <rect x="0" y="0" width="318" height="236" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2" />
+      <text x="159" y="26" text-anchor="middle" class="sans" fill="#0f172a" font-size="15" font-weight="700">VeriSilicon NPU (1.35 TOPS)</text>
+      <text x="159" y="44" text-anchor="middle" class="sans" fill="#059669" font-size="12" font-weight="600">GCNanoUltra31-VIP · Tensor Engine</text>
+
+      <!-- NPU Architecture Details -->
+      <rect x="14" y="56" width="290" height="114" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2" />
+      <text x="24" y="74" class="sans" fill="#065f46" font-size="12.5" font-weight="700">Hardware OpenVX Execution</text>
+      <text x="24" y="93" class="sans" fill="#047857" font-size="11.5">• 8-Bit Asymmetric Integer MAC Array</text>
+      <text x="24" y="111" class="sans" fill="#047857" font-size="11.5">• galcore Kernel Driver + DMA Buffers</text>
+      <text x="24" y="129" class="sans" fill="#047857" font-size="11.5">• 100% On-Chip Layer Acceleration</text>
+      <text x="24" y="147" class="sans" fill="#047857" font-size="11.5">• 0% GPU Shader Core Fallback</text>
+
+      <rect class="state-pill-green" x="14" y="182" width="290" height="42" rx="6" />
+      <text class="state-text-green mono" x="159" y="199" text-anchor="middle" font-size="11.5">CNN: 0.82 ms · YOLO26: 1.84 ms</text>
+      <text class="mono" x="159" y="215" text-anchor="middle" fill="#059669" font-size="10.5">Confidence: 98.6% · 10-Class Logits</text>
+    </g>
+
+    <!-- Bi-directional Flow: Cortex-A35 <-> NPU -->
+    <line class="npu-wire" x1="778" y1="176" x2="804" y2="176"
+          marker-start="url(#arrow-green)" marker-end="url(#arrow-green)" />
+    <text x="791" y="156" text-anchor="middle" class="sans" fill="#059669" font-size="10.5" font-weight="700">OpenVX</text>
+    <text x="791" y="198" text-anchor="middle" class="mono" fill="#059669" font-size="9.5">DMA/IO</text>
+
+    <!-- Sub-block 2.3: Display Subsystem & Weston (Bottom inside Board) -->
+    <g transform="translate(488, 308)">
+      <rect x="0" y="0" width="636" height="114" rx="9" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8" />
+      <text x="18" y="24" class="sans" fill="#0f172a" font-size="14" font-weight="700">Weston / Wayland Compositor &amp; LTDC Display Controller</text>
+      <text x="18" y="44" class="sans" fill="#64748b" font-size="12">Hardware DRM/KMS scanout pipeline · Direct Wayland socket binding (/run/user/0/wayland-0)</text>
+      <text x="18" y="62" class="sans" fill="#64748b" font-size="12">Renders 600×600 OpenCV window: Live StreamCam Video + Green Bounding Box + Digit HUD</text>
+
+      <rect class="state-pill-purple" x="18" y="74" width="600" height="28" rx="5" />
+      <text class="state-text-purple mono" x="318" y="93" text-anchor="middle" font-size="11">Display Clone Mode: same-as=LVDS-1 in /etc/xdg/weston/weston.ini</text>
+    </g>
+
+    <!-- Arrow from Cortex-A35 down to Weston Display Subsystem -->
+    <line class="disp-wire" x1="632" y1="296" x2="632" y2="306" marker-end="url(#arrow-purple)" />
+
+    <!-- ================================================================= -->
+    <!-- EXTERNAL BLOCK 3: Logitech StreamCam (Camera Input)               -->
+    <!-- ================================================================= -->
+    <g transform="translate(488, 442)">
+      <rect x="0" y="0" width="288" height="68" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2" />
+      <circle cx="28" cy="34" r="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+      <circle cx="28" cy="34" r="7" fill="#d97706" />
+      <circle cx="25" cy="31" r="2.5" fill="#ffffff" />
+      <text x="52" y="27" class="sans" fill="#0f172a" font-size="13.5" font-weight="700">Logitech StreamCam</text>
+      <text x="52" y="45" class="sans" fill="#64748b" font-size="11.5">USB-C to CN15 (USB3DRD) · V4L2</text>
+      <text x="52" y="60" class="mono" fill="#d97706" font-size="10.5">Node: /dev/video3 · 640×480 MJPEG</text>
+    </g>
+
+    <!-- Amber Flow Wire: Camera -> Cortex-A35 -->
+    <path d="M 540 442 L 540 300" stroke="#f59e0b" stroke-width="2.6" fill="none" marker-end="url(#arrow-amber)" />
+    <text x="548" y="434" class="sans" fill="#d97706" font-size="10.5" font-weight="700">V4L2 Video</text>
+
+    <!-- External Block 4: 15W USB-PD Power Supply -->
+    <g transform="translate(806, 442)">
+      <rect x="0" y="0" width="318" height="68" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+      <rect x="14" y="20" width="28" height="28" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+      <path d="M 28 25 L 24 35 L 29 35 L 26 43" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="52" y="27" class="sans" fill="#0f172a" font-size="13.5" font-weight="700">Power Supply (15W USB-PD)</text>
+      <text x="52" y="45" class="sans" fill="#64748b" font-size="11.5">5V / 3A to CN21 (PWR_IN / ST-LINK)</text>
+      <text x="52" y="60" class="sans" fill="#475569" font-size="10.5">Prevents camera &amp; NPU brownouts</text>
+    </g>
+
+    <line x1="965" y1="442" x2="965" y2="424" stroke="#64748b" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#arrow-muted)" />
+
+    <!-- ================================================================= -->
+    <!-- OUTER BLOCK 5: Dual Display Monitors (LVDS + HDMI)                -->
+    <!-- ================================================================= -->
+    <rect x="1228" y="10" width="308" height="426" rx="14"
+          fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+    <text x="1246" y="36" class="sans" fill="#0f172a" font-size="15" font-weight="700">Live Visual Outputs</text>
+    <text x="1520" y="36" text-anchor="end" class="mono" fill="#475569" font-size="11.5">Clone Mode</text>
+    <line x1="1228" y1="46" x2="1536" y2="46" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+
+    <!-- Output 1: LVDS Touchscreen -->
+    <g transform="translate(1242, 60)">
+      <rect x="0" y="0" width="280" height="162" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8" />
+      <rect x="12" y="12" width="256" height="88" rx="6" fill="#1e1b4b" stroke="#4338ca" stroke-width="1.2" />
+
+      <!-- Screen Preview Mockup -->
+      <rect x="20" y="18" width="76" height="76" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
+      <circle cx="58" cy="56" r="18" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="3 2" />
+      <text x="58" y="61" text-anchor="middle" class="mono" fill="#22c55e" font-size="18" font-weight="700">7</text>
+      <rect x="104" y="24" width="160" height="18" rx="3" fill="#312e81" />
+      <text x="110" y="37" class="sans" fill="#a5b4fc" font-size="10.5" font-weight="700">Pred: 7 (98.6%)</text>
+      <rect x="104" y="48" width="160" height="14" rx="3" fill="#1e1b4b" />
+      <text x="110" y="59" class="mono" fill="#38bdf8" font-size="9.5">Latency: 1.84 ms</text>
+      <rect x="104" y="68" width="160" height="14" rx="3" fill="#1e1b4b" />
+      <text x="110" y="79" class="mono" fill="#a7f3d0" font-size="9.5">NPU: VeriSilicon</text>
+
+      <text x="140" y="122" text-anchor="middle" class="sans" fill="#0f172a" font-size="13" font-weight="700">LVDS Touchscreen (LVDS-1)</text>
+      <text x="140" y="140" text-anchor="middle" class="sans" fill="#64748b" font-size="11">1024×600 · 4-Lane Serializer (CN2)</text>
+      <rect class="state-pill-purple" x="20" y="146" width="240" height="20" rx="4" />
+      <text class="state-text-purple mono" x="140" y="160" text-anchor="middle" font-size="10.5">Connector: LVDS-1 · Touchscreen</text>
+    </g>
+
+    <!-- Output 2: HDMI Screen -->
+    <g transform="translate(1242, 238)">
+      <rect x="0" y="0" width="280" height="184" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8" />
+      <rect x="12" y="12" width="256" height="106" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.2" />
+
+      <!-- Screen Preview Mockup 2 -->
+      <rect x="20" y="18" width="94" height="94" rx="4" fill="#020617" stroke="#475569" stroke-width="1" />
+      <rect x="36" y="28" width="62" height="74" rx="2" fill="#020617" stroke="#22c55e" stroke-width="2" />
+      <text x="67" y="76" text-anchor="middle" class="mono" fill="#ffffff" font-size="32" font-weight="700">7</text>
+      <rect x="122" y="24" width="138" height="22" rx="3" fill="#1e293b" />
+      <text x="128" y="39" class="sans" fill="#4ade80" font-size="11" font-weight="700">Class: 7 (98.6%)</text>
+      <rect x="122" y="52" width="138" height="16" rx="3" fill="#1e293b" />
+      <text x="128" y="64" class="mono" fill="#cbd5e1" font-size="10">YOLO26 NPU HUD</text>
+      <rect x="122" y="74" width="138" height="16" rx="3" fill="#1e293b" />
+      <text x="128" y="86" class="mono" fill="#facc15" font-size="9.5">FPS: 30 · Live</text>
+
+      <text x="140" y="138" text-anchor="middle" class="sans" fill="#0f172a" font-size="13" font-weight="700">HDMI Screen (HDMI-A-1)</text>
+      <text x="140" y="156" text-anchor="middle" class="sans" fill="#64748b" font-size="11">1280×720 / 1080p · ADV7535 DSI-HDMI (CN17)</text>
+      <rect class="state-pill-purple" x="20" y="162" width="240" height="20" rx="4" />
+      <text class="state-text-purple mono" x="140" y="176" text-anchor="middle" font-size="10.5">Connector: HDMI-A-1 · Cloned Output</text>
+    </g>
+
+    <!-- Purple Flow Wires: Weston to LVDS & HDMI -->
+    <path d="M 1124 350 L 1184 350 L 1184 140 L 1238 140" stroke="#8b5cf6" stroke-width="2.4" fill="none" marker-end="url(#arrow-purple)" />
+    <path d="M 1124 370 L 1184 370 L 1184 330 L 1238 330" stroke="#8b5cf6" stroke-width="2.4" fill="none" marker-end="url(#arrow-purple)" />
+    <text x="1192" y="240" class="sans" fill="#7c3aed" font-size="10.5" font-weight="700">Wayland</text>
+    <text x="1192" y="254" class="mono" fill="#7c3aed" font-size="9.5">Scanout</text>
+
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- BLOCK DESCRIPTIONS SECTION                                            -->
+  <!-- ===================================================================== -->
+  <line x1="24" y1="524" x2="1536" y2="524" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="24" y="546" class="sans" fill="#64748b" font-size="12" font-weight="700" letter-spacing="0.06em">BLOCK DESCRIPTIONS</text>
+
+  <!-- Row 1 Description Cards -->
+  <g transform="translate(24, 558)">
+    <rect class="desc-card" x="0" y="0" width="366" height="74" rx="8" />
+    <text class="sans desc-title" x="12" y="20">PC Training (Keras 3 + PyTorch)</text>
+    <text class="sans desc-body" x="12" y="38">Trains Custom CNN &amp; YOLO26n-cls on MNIST in Python,</text>
+    <text class="sans desc-body" x="12" y="52">evaluates floating-point accuracy, and exports static-shape</text>
+    <text class="sans desc-body" x="12" y="66">(batch=1) models for quantization and NPU compilation.</text>
+  </g>
+
+  <g transform="translate(406, 558)">
+    <rect class="desc-card" x="0" y="0" width="366" height="74" rx="8" />
+    <text class="sans desc-title" x="12" y="20">ONNX Static INT8 Quantizer</text>
+    <text class="sans desc-body" x="12" y="38">Runs post-training quantization (PTQ) using 200 real MNIST</text>
+    <text class="sans desc-body" x="12" y="52">calibration images, producing per-tensor QDQ INT8 graphs</text>
+    <text class="sans desc-body" x="12" y="66">with QUInt8 activations strictly optimized for the NPU.</text>
+  </g>
+
+  <g transform="translate(788, 558)">
+    <rect class="desc-card" x="0" y="0" width="366" height="74" rx="8" />
+    <text class="sans desc-title" x="12" y="20">STEdgeAI-Core 2.2 Compiler</text>
+    <text class="sans desc-body" x="12" y="38">STMicroelectronics offline compiler targeting stm32mp25;</text>
+    <text class="sans desc-body" x="12" y="52">optimizes ONNX graphs and compiles integer weights into</text>
+    <text class="sans desc-body" x="12" y="66">OpenVX Network Binary (.nb) format for direct NPU loading.</text>
+  </g>
+
+  <g transform="translate(1170, 558)">
+    <rect class="desc-card" x="0" y="0" width="366" height="74" rx="8" />
+    <text class="sans desc-title" x="12" y="20">Logitech StreamCam (USB-C)</text>
+    <text class="sans desc-body" x="12" y="38">Wired USB-C camera connected to CN15 delivering</text>
+    <text class="sans desc-body" x="12" y="52">640×480 MJPEG video streams over V4L2 (/dev/video3)</text>
+    <text class="sans desc-body" x="12" y="66">for live handwriting and digit capture in real time.</text>
+  </g>
+
+  <!-- Row 2 Description Cards -->
+  <g transform="translate(24, 646)">
+    <rect class="desc-card" x="0" y="0" width="366" height="74" rx="8" />
+    <text class="sans desc-title" x="12" y="20">Dual Cortex-A35 &amp; Preprocessing</text>
+    <text class="sans desc-body" x="12" y="38">64-bit ARM Linux host running 5_streamcam_npu_display.py;</text>
+    <text class="sans desc-body" x="12" y="52">applies Otsu binary inversion and contour detection to isolate</text>
+    <text class="sans desc-body" x="12" y="66">digits into centered MNIST-like canvases for NPU inference.</text>
+  </g>
+
+  <g transform="translate(406, 646)">
+    <rect class="desc-card" x="0" y="0" width="366" height="74" rx="8" />
+    <text class="sans desc-title" x="12" y="20">1.35 TOPS NPU Tensor Engine</text>
+    <text class="sans desc-body" x="12" y="38">VeriSilicon GCNanoUltra31-VIP hardware execution unit</text>
+    <text class="sans desc-body" x="12" y="52">running OpenVX compiled graphs at sub-2ms latency with</text>
+    <text class="sans desc-body" x="12" y="66">zero GPU fallback for ultra-low-power, high-FPS AI inference.</text>
+  </g>
+
+  <g transform="translate(788, 646)">
+    <rect class="desc-card" x="0" y="0" width="366" height="74" rx="8" />
+    <text class="sans desc-title" x="12" y="20">Weston Compositor (Clone Mode)</text>
+    <text class="sans desc-body" x="12" y="38">Wayland graphical display server configured with</text>
+    <text class="sans desc-body" x="12" y="52">same-as=LVDS-1 in weston.ini, simultaneously driving</text>
+    <text class="sans desc-body" x="12" y="66">both the onboard touchscreen and HDMI monitor outputs.</text>
+  </g>
+
+  <g transform="translate(1170, 646)">
+    <rect class="desc-card" x="0" y="0" width="366" height="74" rx="8" />
+    <text class="sans desc-title" x="12" y="20">LVDS &amp; HDMI Live Visualization</text>
+    <text class="sans desc-body" x="12" y="38">Displays real-time video overlaid with green bounding boxes,</text>
+    <text class="sans desc-body" x="12" y="52">56×56 normalized binary insets, and HUD telemetry showing</text>
+    <text class="sans desc-body" x="12" y="66">active model (CNN/YOLO), predicted digit, and latency.</text>
+  </g>
+
+</svg>
